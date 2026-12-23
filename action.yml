@@ -1,0 +1,61 @@
+name: 'Spork Web & Media Tools'
+author: 'Spork (Family Media LLC)'
+description: 'Run Spork web and media APIs in GitHub Actions: screenshots, HTML to PDF, URL to Markdown/JSON, background removal, image transforms, Whisper audio, and FLUX.2 (Node 24, zero deps).'
+branding:
+  icon: 'zap'
+  color: 'yellow'
+
+inputs:
+  tool:
+    description: 'Tool endpoint slug: screenshot, pdf, markdown, extract, bg-remove, image, transcribe, or image-generate.'
+    required: true
+  payload:
+    description: 'JSON object string of request parameters matching the Spork OpenAPI schema.'
+    required: false
+    default: '{}'
+  input-file:
+    description: 'Optional local file path for multipart uploads (bg-remove, image, transcribe) or local .html file for pdf.'
+    required: false
+  api-key:
+    description: 'Spork API key (pass ${{ secrets.SPORK_API_KEY }} or set SPORK_API_KEY env). Omit only when sandbox is true.'
+    required: false
+  sandbox:
+    description: 'Set to "true" to use the keyless /v1/try/* sandbox (10 free credits/week, no account required).'
+    required: false
+    default: 'false'
+  output-path:
+    description: 'Optional local file path to save binary output (PNG/WebP/AVIF/PDF) or text output (Markdown/JSON/SRT).'
+    required: false
+  store:
+    description: 'Set to "false" for zero-retention binary streaming on media tools when output-path is provided.'
+    required: false
+    default: 'false'
+  idempotency-key:
+    description: 'Optional 8-128 character Idempotency-Key for safe retries.'
+    required: false
+  base-url:
+    description: 'Spork API base URL.'
+    required: false
+    default: 'https://api.spork.run'
+
+outputs:
+  path:
+    description: 'Local file path written (when output-path is provided).'
+  url:
+    description: 'Signed download URL returned by Spork (when applicable).'
+  json:
+    description: 'Raw JSON response body (when JSON response mode is used).'
+  markdown:
+    description: 'Extracted Markdown string (for tool: markdown).'
+  bytes:
+    description: 'Output size in bytes.'
+  credits-used:
+    description: 'Spork credits charged for the call.'
+  latency-ms:
+    description: 'Server latency in milliseconds.'
+  job-id:
+    description: 'Spork job identifier.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.mjs'
