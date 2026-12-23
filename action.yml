@@ -1,6 +1,6 @@
 name: 'Spork Web & Media Tools'
 author: 'Spork (Family Media LLC)'
-description: 'Run Spork web and media APIs in GitHub Actions: screenshots, HTML to PDF, URL to Markdown/JSON, background removal, image transforms, Whisper audio, and FLUX.2 (Node 24, zero deps).'
+description: 'Run Spork APIs in CI: screenshots, HTML to PDF, Markdown, JSON, cutouts, image transforms, Whisper, and FLUX.2.'
 branding:
   icon: 'zap'
   color: 'yellow'
